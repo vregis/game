@@ -215,7 +215,7 @@ class SiteController extends Controller
 
 
         $city = City::find()->all();
-        return $this->render('main2', ['city' => $city]);
+        return $this->render('main3', ['city' => $city]);
     }
 
     /**
