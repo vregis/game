@@ -279,6 +279,22 @@
                 gap: 10px;
                 padding-top: 15px;
             }
+
+            /* Мобильные устройства (до 768px) */
+            @media (max-width: 768px) {
+                .header-inner {
+                    padding: 0 10px; /* <-- добавь */
+                }
+
+                /* ... остальное ... */
+
+                .content-footer-links {
+                    flex-direction: column;
+                    gap: 10px;
+                    padding-top: 15px;
+                    padding-bottom: 20px; /* <-- добавь */
+                }
+            }
         }
     </style>
 </head>
