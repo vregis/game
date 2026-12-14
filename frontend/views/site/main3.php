@@ -16,7 +16,7 @@
         body {
             font-family: 'Playfair Display', serif;
             background-color: #fdf5d3;
-            color: #3b1f0b; /* Темно-коричневый цвет для текста */
+            color: #3b1f0b;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -32,7 +32,7 @@
             z-index: 10;
             background-image: url('/frontend/web/img/map-bg.jpg');
             background-size: cover;
-            background-position: center top;
+            background-position: center; /* ВАЖНО: так же, как в main */
             background-attachment: fixed;
             border-bottom: 3px solid #5a3c1e;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -40,35 +40,21 @@
             background-blend-mode: overlay;
         }
 
-        .header-inner {
+        .header-new-inner {
             width: 50%;
+            max-width: 800px;
             display: flex;
             justify-content: center;
+            align-items: center;
             position: relative;
             z-index: 2;
-            padding: 0 20px;
         }
 
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 30px;
-            width: 100%;
-        }
-
-        .logo-img {
-            height: 90px;
-            width: auto;
-            object-fit: contain;
+        .header-new-img {
+            display: block;
+            max-width: 100%;
+            height: auto;
             filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
-        }
-
-        .slogan {
-            font-size: 36px;
-            font-style: italic;
-            color: #3b1f0b;
-            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
         }
 
         /* --- ОСНОВНАЯ ЧАСТЬ (КАРТА) --- */
@@ -80,27 +66,22 @@
             position: relative;
             background-image: url('/frontend/web/img/map-bg.jpg');
             background-size: cover;
-            background-position: center;
+            background-position: center; /* ВАЖНО: так же, как в header */
             background-attachment: fixed;
             background-repeat: no-repeat;
             background-color: rgba(0, 0, 0, 0.1);
             background-blend-mode: overlay;
-            padding: 60px 20px; /* Отступы по бокам на случай узких экранов */
+            padding: 60px 20px;
         }
 
         /* --- СВИТОК --- */
         .content-box {
             width: 50%;
             max-width: 800px;
-
-            /* Настройка свитка (9-slice) */
             border-style: solid;
-            border-width: 80px 40px; /* Толщина валиков (верх/низ и бока) */
+            border-width: 80px 40px;
             border-image: url('/frontend/web/img/scroll.png') 80 40 fill / 80px 40px stretch;
-
-            /* Внутренние отступы для контента внутри свитка */
             padding: 20px 30px;
-
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -207,46 +188,31 @@
             text-decoration: underline;
         }
 
-        /* --- ПОДВАЛ --- */
+        /* --- ПОДВАЛ (пока закомментирован в HTML) --- */
         footer {
             height: 60px;
-            background-image: url('/frontend/web/img/map-bg.jpg');
-            background-size: cover;
-            background-position: bottom;
+            background: transparent;
             position: relative;
             z-index: 10;
         }
 
         /* --- АДАПТИВНОСТЬ --- */
 
-        /* Планшеты (от 769px до 1024px) */
         @media (max-width: 1024px) {
-            .header-inner, .content-box {
+            .content-box, .header-new-inner {
                 width: 70%;
             }
         }
 
-        /* Мобильные устройства (до 768px) */
         @media (max-width: 768px) {
-            .header-inner, .content-box {
-                width: 90%; /* Свиток занимает почти всю ширину */
+            .content-box, .header-new-inner {
+                width: 90%;
             }
 
-            .header-content {
-                flex-direction: column; /* Лого и слоган в колонку */
-                gap: 10px;
-                text-align: center;
+            header {
+                padding: 10px 0;
             }
 
-            .logo-img {
-                height: 60px;
-            }
-
-            .slogan {
-                font-size: 20px;
-            }
-
-            /* Уменьшаем толщину валиков свитка для мобилок, чтобы не съедали место */
             .content-box {
                 border-width: 60px 20px;
                 border-image: url('/frontend/web/img/scroll.png') 60 20 fill / 60px 20px stretch;
@@ -273,27 +239,11 @@
                 margin-bottom: 20px;
             }
 
-            /* Ссылки внизу в колонку */
             .content-footer-links {
                 flex-direction: column;
                 gap: 10px;
                 padding-top: 15px;
-            }
-
-            /* Мобильные устройства (до 768px) */
-            @media (max-width: 768px) {
-                .header-inner {
-                    padding: 0 10px; /* <-- добавь */
-                }
-
-                /* ... остальное ... */
-
-                .content-footer-links {
-                    flex-direction: column;
-                    gap: 10px;
-                    padding-top: 15px;
-                    padding-bottom: 20px; /* <-- добавь */
-                }
+                padding-bottom: 20px;
             }
         }
     </style>
@@ -301,11 +251,8 @@
 <body>
 
 <header>
-    <div class="header-inner">
-        <div class="header-content">
-            <img src="/frontend/web/img/logo.png" alt="Логотип" class="logo-img">
-            <div class="slogan">Приключения в реальности</div>
-        </div>
+    <div class="header-new-inner">
+        <img src="/frontend/web/img/header-new.png" alt="Шапка" class="header-new-img">
     </div>
 </header>
 
@@ -336,7 +283,7 @@
     </div>
 </main>
 
-<footer></footer>
+<!--<footer></footer> -->
 
 </body>
 </html>
